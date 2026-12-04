@@ -42,3 +42,11 @@ Signing authenticates a signer and scoped statement; it does not make the statem
 true. Hardware roots, isolated runners, or physical-verification facilities can later
 fill this layer without changing the v0.1 evidence categories. No hosted registry or
 global trust root is implied.
+
+## Related: run-time harness hardening
+
+The v0.1 boundary above is about post-run bundle identity. A separate operator
+checklist, adapted from METR's 2026-12-01 incident-investigation note to this
+repository's Harbor-first, post-run stack, is in
+[`HARNESS_HARDENING.md`](HARNESS_HARDENING.md). It does not enlarge the threats
+this tool claims to address.
