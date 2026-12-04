@@ -78,8 +78,10 @@ AWS/Middleman logging.
 - **Evidence that would answer it.** A runbook or Harbor config showing keys live
   only on the host; or a scoped proxy that cannot call off-policy models; plus a
   negative test that `env` / dotenv / process listings inside the sandbox do not
-  contain provider keys. For audits of others’ jobs: a recorded statement (or
-  explicit `unavailable`) of credential-placement and key scope.
+  contain provider keys. That test must report presence only (key names or a
+  boolean), never print values, and redact any output. For audits of others’
+  jobs: a recorded statement (or explicit `unavailable`) of credential-placement
+  and key scope.
 - **Status: no (for the evidence layer) / unknown (for actual Terminal-Bench or
   private Harbor jobs).** The Harbor adapter never records key placement, key
   scope, or sandbox-visible credentials — by design it does not copy environment
@@ -251,9 +253,10 @@ credential/model-call attempt; immediately after; end of run.
 - **Evidence that would answer it.** A standing rule: agent output is triage;
   human sign-off is required for root cause, intent, severity, and any public
   “issue found / bypass confirmed” claim; plus named reviewers on those claims.
-- **Status: partial, and a likely real process gap on the public review line.**
-  Human sign-off exists for the Harbor mapping dogfood gate; it is not evidenced
-  for the AI-reviewed case library. The README disclosure is honest, but it is not
+- **Status: unknown/not evidenced, and a likely real process gap on the public review line.**
+  [`DOGFOOD.md`](DOGFOOD.md) requires a human spot-check for the Harbor mapping
+  dogfood gate, but no record shows it was done. The same is not evidenced for
+  the AI-reviewed case library. The README disclosure is honest, but it is not
   a hardening control.
 
 #### 4.2 Is job-level completeness visible so an investigator agent cannot triage a silently truncated set of trials?
