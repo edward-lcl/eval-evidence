@@ -222,7 +222,7 @@ Terminal-Bench and Harbor maintainers should start with the focused
 | Paper author or reviewer | [`docs/PAPER_ALIGNMENT.md`](docs/PAPER_ALIGNMENT.md) | Separate shipped evidence support from the paper's empirical authority |
 | Research lead or capital allocator | [`docs/research/DECISION_GATE_2026-08-15.md`](docs/research/DECISION_GATE_2026-08-15.md) | See the strongest evidence for/against the thesis, stop conditions, and next information-producing experiments |
 | Agent | [`AGENTS.md`](AGENTS.md) and [`PROJECT_HANDOFF.json`](PROJECT_HANDOFF.json) | Select bounded, dependency-ready work and return reproducible receipts |
-| Security reviewer | [`SECURITY.md`](SECURITY.md) and [`docs/TRUST_MODEL.md`](docs/TRUST_MODEL.md) | Test the declared trust boundary with synthetic inputs |
+| Security reviewer | [`SECURITY.md`](SECURITY.md), [`docs/TRUST_MODEL.md`](docs/TRUST_MODEL.md), and [`docs/HARNESS_HARDENING.md`](docs/HARNESS_HARDENING.md) | Test the declared trust boundary with synthetic inputs |
 
 ## Check-only GitHub Action
 

@@ -47,7 +47,7 @@ implementation, and keep one writer per checkout.
 | Terminal-Bench or Harbor maintainer | [five-minute review brief](TBENCH_REVIEW.md) | red-line the field mapping and answer the four requested decisions | recorded decisions and a reviewed G2 fixture |
 | Paper author or reviewer | [paper alignment](PAPER_ALIGNMENT.md) and [trust model](TRUST_MODEL.md) | freeze the manuscript authority or review one acceptance-contract row | canonical revision plus row-level disposition |
 | Agent | [`AGENTS.md`](../AGENTS.md), this page, then `PROJECT_HANDOFF.json` | choose one bounded item whose dependencies are met | tests, receipts, changed-path summary, and remaining gaps |
-| Security reviewer | [security policy](../SECURITY.md) and [trust model](TRUST_MODEL.md) | test a documented threat boundary with synthetic input | minimal reproduction and scoped impact |
+| Security reviewer | [security policy](../SECURITY.md), [trust model](TRUST_MODEL.md), and [harness hardening checklist](HARNESS_HARDENING.md) | test a documented threat boundary with synthetic input | minimal reproduction and scoped impact |
 
 ## How to choose work without asking the original author
 
