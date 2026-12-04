@@ -255,8 +255,12 @@ credential/model-call attempt; immediately after; end of run.
   “issue found / bypass confirmed” claim; plus named reviewers on those claims.
 - **Status: unknown/not evidenced, and a likely real process gap on the public review line.**
   [`DOGFOOD.md`](DOGFOOD.md) requires a human spot-check for the Harbor mapping
-  dogfood gate, but no record shows it was done. The same is not evidenced for
-  the AI-reviewed case library. The README disclosure is honest, but it is not
+  gate. [`HARBOR_MAPPING.md`](HARBOR_MAPPING.md) (lines 3–6) records that on
+  2026-07-28 the protocol was run on the private seven-trial job, including
+  spot-checking source values, unavailable fields, and optional-file absence.
+  Reviewer identity and a signed human receipt are not recorded, so human
+  sign-off stays unknown/not evidenced. The same is not evidenced for the
+  AI-reviewed case library. The README disclosure is honest, but it is not
   a hardening control.
 
 #### 4.2 Is job-level completeness visible so an investigator agent cannot triage a silently truncated set of trials?
