@@ -26,14 +26,14 @@ built on it holds.
 
 ## Highlights
 
-- **Every field says how it is known.** Instrument and outcome fields are recorded as
-  observed, derived, asserted or unavailable, each with its source or reason.
-- **No silent picks.** When sources disagree, the field becomes `unavailable` instead of one
-  value being chosen.
-- **Sealed, re-checkable bundles.** A deterministic JSON bundle with file digests; `verify`
-  catches a one-byte change in a referenced file.
-- **Offline and read-only.** Runs no models, uploads nothing; reads Harbor / Terminal-Bench
-  job folders directly.
+- **Field provenance.** Instrument fields and individual verifier claims carry an
+  evidence status and source. The outcome records the reported result.
+- **Visible conflicts.** The Harbor adapter records disagreements between the sources
+  it compares and marks conflicting instrument fields `unavailable`.
+- **Sealed, re-checkable bundles.** `eval-evidence verify BUNDLE --run-root PATH`
+  detects a one-byte change in a referenced file against the saved bundle.
+- **Offline checks.** `check` reads Harbor / Terminal-Bench job folders directly.
+  It runs no models and uploads nothing.
 - **Honest scope.** It does not run models, judge correctness, or prove that files are the
   original run.
 
@@ -54,7 +54,7 @@ Adjudicated Agentic Corpus.* NeurIPS 2026 Workshop: Who Verifies the Agents? (po
 ## Project status
 
 **Development status:** narrow mapping-review candidate; sanitized Harbor structural
-gate G2 is met, while genuine-value mapping review and campaign completeness remain
+gate G2 is met, while upstream mapping review and campaign completeness remain
 open; the source tree identifies as `0.2.0rc1`, and `0.2.0` is not on PyPI. Start with the [handoff router](docs/START_HERE.md)
 or inspect the same state in [`PROJECT_HANDOFF.json`](PROJECT_HANDOFF.json). Pin an
 exact commit rather than treating mutable `main` as a release.
@@ -139,7 +139,7 @@ cannot prove the archive was unchanged since the original evaluation without an 
 trusted baseline. See the [product lifecycle](docs/LIFECYCLE.md) for prospective setup,
 retrospective import, and the role of static graphics.
 
-## Works with any evaluation stack
+## Supported inputs
 
 ### Generic manifest
 
@@ -201,10 +201,9 @@ Harbor is the first adapter, not the canonical format. This complements `harbor 
 the viewer explores jobs and compares results, while Eval Evidence creates portable
 per-trial evidence envelopes for offline integrity and provenance checks. Version 0.2
 does not create a job-level denominator/index manifest or decide whether trials are
-comparable. When retained Harbor sources disagree, the adapter preserves all safe
-candidates under `extensions.harbor.source_conflicts` and makes the normalized value
-unavailable where the core field supports that state; it does not silently choose a
-precedence winner.
+comparable. For the sources it compares, the adapter records conflicting candidates
+under `extensions.harbor.source_conflicts`. A task identity conflict retains
+`result.json:task_name` as the bundle address and leaves comparability unresolved.
 
 Terminal-Bench and Harbor maintainers should start with the focused
 [`review brief`](docs/TBENCH_REVIEW.md), then red-line the reviewable
@@ -222,7 +221,7 @@ Terminal-Bench and Harbor maintainers should start with the focused
 | Paper author or reviewer | [`docs/PAPER_ALIGNMENT.md`](docs/PAPER_ALIGNMENT.md) | Separate shipped evidence support from the paper's empirical authority |
 | Research lead or capital allocator | [`docs/research/DECISION_GATE_2026-08-15.md`](docs/research/DECISION_GATE_2026-08-15.md) | See the strongest evidence for/against the thesis, stop conditions, and next information-producing experiments |
 | Agent | [`AGENTS.md`](AGENTS.md) and [`PROJECT_HANDOFF.json`](PROJECT_HANDOFF.json) | Select bounded, dependency-ready work and return reproducible receipts |
-| Security reviewer | [`SECURITY.md`](SECURITY.md) and [`docs/TRUST_MODEL.md`](docs/TRUST_MODEL.md) | Test the declared trust boundary with synthetic inputs |
+| Security reviewer | [`SECURITY.md`](SECURITY.md), [`docs/TRUST_MODEL.md`](docs/TRUST_MODEL.md), and [`docs/HARNESS_HARDENING.md`](docs/HARNESS_HARDENING.md) | Test the declared trust boundary with synthetic inputs |
 
 ## Check-only GitHub Action
 
@@ -258,14 +257,15 @@ paths, `..`, and resolved escapes are rejected. The Action also accepts optional
 | `1` | Checks completed, but a run/bundle was invalid, a reference differed, or a requested coverage threshold was missed. |
 | `2` | Usage, discovery, unsafe-path, malformed-input, or output precondition error prevented the requested check. |
 
-`verify BUNDLE` without `--run-root` checks the JSON schema and whether the bundle's
-claims match its embedded digest. It does **not** re-hash source files. Add
-`--run-root PATH` to compare referenced files with local bytes. Neither mode proves who
-created the bundle: anyone who edits an unsigned bundle can recompute its digest.
+`eval-evidence verify BUNDLE` checks the JSON schema, embedded digest and internal
+consistency of instrument coverage. It does **not** re-hash source files.
+`eval-evidence verify BUNDLE --run-root PATH` also checks referenced file presence,
+size and SHA-256 against the local run directory. Anyone can recompute the digest
+of an unsigned bundle, so neither mode proves who created it.
 
 <picture>
   <source media="(max-width: 600px)" srcset="figures/eval-evidence-tamper-story-mobile.png">
-  <img src="figures/eval-evidence-tamper-story.png" alt="A saved result.json fingerprint differs from its later fingerprint, so verify reports a referenced-file digest mismatch and exits one.">
+  <img src="figures/eval-evidence-tamper-story.png" alt="A saved result.json fingerprint differs from its later fingerprint, so verify with --run-root reports a referenced-file digest mismatch and exits one.">
 </picture>
 
 This detects a byte change relative to the saved baseline. It does not identify who
@@ -278,11 +278,11 @@ changed the file, authenticate the bundle author, or determine which value is tr
 - A signature can authenticate a signer and scoped claims; it cannot make claims true.
 - Provider-side policy, prompt assembly, or effective network enforcement remain
   unavailable unless the run records them.
-- Eval Evidence hashes referenced files rather than copying their contents. The Harbor
-  adapter does not copy prompts, trajectories, tool paths/URLs, credentials, or
-  environment variables; it does carry selected identifiers and configured values.
-  Generic manifest values and extensions are user-supplied and are embedded, so review
-  every bundle before sharing it.
+- Eval Evidence hashes referenced files. The Harbor adapter extracts selected
+  identifiers, metrics and settings without embedding the full trajectory or
+  environment. Mapped values can still be sensitive. Generic manifests can also
+  supply claims and extensions that appear in the bundle. Review every bundle
+  before sharing it.
 - This tool is not a leaderboard, model runner, certification authority, hosted
   registry, or physical-verification system.
 

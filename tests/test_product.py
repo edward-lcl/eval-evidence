@@ -622,6 +622,34 @@ class ProductTests(unittest.TestCase):
         self.assertIn("candidate.relative_to(root)", action)
         self.assertNotIn('$GITHUB_WORKSPACE/$EVAL_', action)
 
+    def test_verify_needs_run_root_to_detect_changed_harbor_reward_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = materialize_harbor_demo(Path(directory) / "trial")
+            adapter = discover_runs(root, "harbor")[0].adapter
+            bundle = build_bundle(adapter.load(root))
+            saved = Path(directory) / "bundle.json"
+            saved.write_bytes(canonical_json_bytes(bundle))
+
+            # Change one byte without changing the file size or the reported result.
+            (root / "verifier/reward.txt").write_bytes(b"0\n")
+            rebuilt = build_bundle(adapter.load(root))
+            self.assertEqual(rebuilt["outcome"]["reward"], 1.0)
+            self.assertEqual(rebuilt["verifier_evidence"]["status"], "run_outputs_only")
+
+            command = [sys.executable, "-m", "eval_evidence", "verify", str(saved)]
+            plain = subprocess.run(command, cwd=ROOT, capture_output=True, check=True)
+            report = json.loads(plain.stdout)
+            self.assertTrue(report["valid"])
+            self.assertFalse(report["referenced_files_checked"])
+            local = subprocess.run(
+                [*command, "--run-root", str(root)], cwd=ROOT, capture_output=True, check=False
+            )
+            self.assertEqual(local.returncode, 1, local.stderr)
+            report = json.loads(local.stdout)
+            self.assertFalse(report["valid"])
+            self.assertTrue(report["referenced_files_checked"])
+            self.assertIn("Referenced file digest mismatch for verifier/reward.txt", report["errors"])
+
 
 if __name__ == "__main__":
     unittest.main()

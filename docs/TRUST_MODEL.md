@@ -2,18 +2,21 @@
 
 ## v0.1 trust boundary
 
-Eval Evidence trusts the local caller to select a stable run directory. It validates
-JSON contracts, canonical bundle identity, and referenced local bytes. It does not
-isolate an actively mutating filesystem, authenticate a runner, observe provider-side
-state, or establish that a verifier measured the intended construct.
+Eval Evidence trusts the local caller to select a stable run directory.
+`eval-evidence verify BUNDLE` checks the schema, embedded digest and instrument
+coverage consistency. To compare referenced local bytes with a saved bundle,
+use `eval-evidence verify BUNDLE --run-root PATH` (`--trial-dir` is an alias).
+Eval Evidence does not isolate an actively mutating filesystem, authenticate
+a runner, observe provider-side state, or establish that a verifier measured
+the intended construct.
 
 Threats addressed:
 
-- accidental or malicious post-run file mutation;
-- textual path traversal and symlink escape;
-- omitted instrument fields being mistaken for known values;
-- a reported reward being silently represented as independent correctness evidence;
-- adapter ambiguity and malformed archive entries.
+- changes to referenced files relative to a preserved bundle when using `--run-root`
+- textual path traversal and symlink escape in run-relative references
+- omitted standard instrument fields being mistaken for known values
+- a reported Harbor reward being silently represented as independent correctness evidence
+- equal-confidence adapter ambiguity and malformed JSON in discovered trials
 
 Threats not addressed:
 
@@ -42,3 +45,10 @@ Signing authenticates a signer and scoped statement; it does not make the statem
 true. Hardware roots, isolated runners, or physical-verification facilities can later
 fill this layer without changing the v0.1 evidence categories. No hosted registry or
 global trust root is implied.
+
+## Harness hardening
+
+The [operator checklist](HARNESS_HARDENING.md) covers sandbox access,
+independent logs, incident review and grader isolation. A matching reward
+file digest cannot establish who wrote the file or whether the grader ran
+separately from the agent. These checks leave the v0.1 boundary unchanged.

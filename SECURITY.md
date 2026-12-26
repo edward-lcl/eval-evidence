@@ -20,3 +20,8 @@ A bundle digest establishes byte identity only. It is not a trusted-runner signa
 proof of physical truth, or evidence that all provider state was disclosed. Eval
 Evidence is intended for stable local run directories; it does not isolate an actively
 hostile concurrent filesystem. See `docs/TRUST_MODEL.md`.
+
+For operator checks on sandbox credentials, independent network logs, incident
+review and grader isolation when running or auditing Harbor jobs, see
+[`docs/HARNESS_HARDENING.md`](docs/HARNESS_HARDENING.md). That checklist does not
+change the vulnerability reporting path or the v0.1 bundle trust boundary above.
